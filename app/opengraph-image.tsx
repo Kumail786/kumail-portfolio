@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Kumail Raza — Applied AI & Full Stack Engineer";
+export const alt = "Kumail Raza · Senior AI Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -71,15 +71,15 @@ export default function OpengraphImage() {
             Kumail Raza
           </div>
           <div style={{ display: "flex", color: "#38bdf8", fontSize: 46, fontWeight: 700, marginTop: 6 }}>
-            Applied AI Engineer
+            Senior AI Engineer
           </div>
           <div style={{ display: "flex", color: "#9aa6b8", fontSize: 30, marginTop: 16, maxWidth: 920 }}>
-            Agentic and LLM powered products in production, with strong full stack and cloud foundations.
+            LLM agents, evaluation, full-stack. Production agents on AWS Bedrock, measured before they ship.
           </div>
         </div>
 
         <div style={{ display: "flex" }}>
-          {["AWS Bedrock", "LangGraph", "AG2 / AutoGen", "Next.js", "FastAPI"].map((x) => (
+          {["AWS Bedrock", "AG2", "LangGraph", "FastAPI", "Next.js"].map((x) => (
             <div
               key={x}
               style={{

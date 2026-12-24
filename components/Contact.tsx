@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, ArrowUpRight, Briefcase } from "lucide-react";
+import { Mail, ArrowUpRight } from "lucide-react";
 import { Github, Linkedin } from "./icons";
 import { Reveal } from "./ui";
 import { profile } from "@/lib/data";
@@ -10,7 +10,6 @@ const socials = [
   { label: "Email", href: `mailto:${profile.email}`, icon: Mail, value: profile.email },
   { label: "LinkedIn", href: profile.links.linkedin, icon: Linkedin, value: "in/kumail-raza-rawjani" },
   { label: "GitHub", href: profile.links.github, icon: Github, value: "Kumail786" },
-  { label: "Upwork", href: profile.links.upwork, icon: Briefcase, value: "Hire on Upwork" },
 ];
 
 export function Contact() {
@@ -33,8 +32,9 @@ export function Contact() {
                 <span className="gradient-text">worth shipping.</span>
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                Open to remote roles and freelance projects with distributed teams worldwide,
-                especially applied AI work. I usually reply within a day.
+                Open to senior AI engineering roles. Fully remote from Karachi (GMT+5), covering a
+                full EU workday and about 6 hours of US overlap, or relocation to the UAE, Saudi Arabia
+                or Qatar.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">

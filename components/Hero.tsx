@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useInView, animate } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Github, Linkedin } from "./icons";
 import { profile, stats } from "@/lib/data";
@@ -16,27 +15,7 @@ const item = {
 };
 
 function StatValue({ value }: { value: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const match = useMemo(() => /^(\d+)(.*)$/.exec(value), [value]);
-  const [display, setDisplay] = useState(match ? `0${match[2]}` : value);
-
-  useEffect(() => {
-    if (!inView || !match) return;
-    const controls = animate(0, parseInt(match[1], 10), {
-      duration: 1.2,
-      ease: "easeOut",
-      onUpdate: (v) => setDisplay(`${Math.round(v)}${match[2]}`),
-    });
-    return () => controls.stop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, value]);
-
-  return (
-    <div ref={ref} className="text-3xl font-bold gradient-text sm:text-4xl">
-      {display}
-    </div>
-  );
+  return <div className="text-3xl font-bold gradient-text sm:text-4xl">{value}</div>;
 }
 
 export function Hero() {

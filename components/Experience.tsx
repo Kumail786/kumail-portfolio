@@ -9,8 +9,8 @@ export function Experience() {
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           eyebrow="Experience"
-          title="Seven years, five teams, two continents."
-          sub="Building for startups and product teams, remote first and focused on delivery."
+          title="Seven years of shipping software."
+          sub="Remote first, from AI agent platforms back to my first web apps."
         />
 
         <div className="relative">
@@ -42,8 +42,9 @@ export function Experience() {
                       <span className="text-sm text-muted">{job.period}</span>
                     </div>
                     <p className="mt-1 text-sm text-muted">
-                      {job.type} · {job.location}
+                      {[job.type, job.location].filter(Boolean).join(" · ")}
                     </p>
+                    {job.points.length > 0 && (
                     <ul className="mt-4 space-y-2">
                       {job.points.map((p, j) => (
                         <li key={j} className="flex gap-3 text-sm leading-relaxed text-muted">
@@ -52,6 +53,7 @@ export function Experience() {
                         </li>
                       ))}
                     </ul>
+                    )}
                   </div>
                 </div>
               </Reveal>

@@ -16,35 +16,36 @@ const SITE = "https://kumail-portfolio-three.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: "Kumail Raza | Applied AI & Full Stack Engineer",
+  title: "Kumail Raza | Senior AI Engineer",
   description:
-    "Applied AI engineer with 7+ years in software, building agentic and LLM powered products in production on AWS Bedrock, Gemini, LangGraph, and AG2/AutoGen, with strong full stack and cloud foundations. Open to remote roles.",
+    "Senior AI engineer with 7 years in software. Production LLM agents, evaluation and full-stack delivery on AWS Bedrock (Claude), AG2, LangGraph, FastAPI and Next.js. Open to remote roles.",
   keywords: [
     "Kumail Raza",
-    "Applied AI Engineer",
+    "Senior AI Engineer",
     "AI Engineer",
-    "LLM",
-    "Agentic AI",
+    "LLM agents",
+    "LLM evaluation",
+    "AG2",
     "LangGraph",
     "AWS Bedrock",
-    "Full Stack Developer",
+    "Full-stack",
     "Next.js",
     "Python",
     "Remote",
   ],
   authors: [{ name: "Kumail Raza" }],
   openGraph: {
-    title: "Kumail Raza | Applied AI & Full Stack Engineer",
+    title: "Kumail Raza | Senior AI Engineer",
     description:
-      "Building agentic and LLM powered products in production, with strong full stack and cloud foundations. Open to remote roles.",
+      "Senior AI Engineer · LLM agents, evaluation, full-stack. Open to remote roles.",
     url: SITE,
     siteName: "Kumail Raza",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kumail Raza | Applied AI & Full Stack Engineer",
-    description: "Applied AI engineer building agentic and LLM powered products in production.",
+    title: "Kumail Raza | Senior AI Engineer",
+    description: "Senior AI Engineer · LLM agents, evaluation, full-stack.",
   },
 };
 

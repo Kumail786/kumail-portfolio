@@ -1,5 +1,5 @@
-/* Hand-designed UI mockups for each project — each is an app-window rendering of the
-   product's real interface (these apps are private, so no real screenshots). */
+/* Hand-drawn UI mockups for each project: illustrative app-window renderings, not real
+   screenshots (several of these products are private). */
 
 type CoverProps = { className?: string };
 const VB = "0 0 640 360";
@@ -56,7 +56,7 @@ function CleaCover({ className }: CoverProps) {
   const to = "#e879f9";
   return (
     <svg viewBox={VB} className={className} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CLEA interface mockup">
-      <Window id={id} title="clea — interview session" from={from} to={to}>
+      <Window id={id} title="clea · interview session" from={from} to={to}>
         {/* sidebar */}
         <line x1="182" y1="60" x2="182" y2="332" stroke="#ffffff" strokeOpacity="0.08" />
         <Txt x={56} y={82} size={10} o={0.4} w={700}>STUDIES</Txt>
@@ -107,7 +107,7 @@ function ArcadeCover({ className }: CoverProps) {
   const nav = ["BELA", "CLEA", "QORA", "PIVO", "DRIO"];
   return (
     <svg viewBox={VB} className={className} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arcade workspace interface mockup">
-      <Window id={id} title="arcade — workspace" from={from} to={to}>
+      <Window id={id} title="arcade · workspace" from={from} to={to}>
         {/* left nav */}
         <line x1="176" y1="60" x2="176" y2="332" stroke="#ffffff" strokeOpacity="0.08" />
         <rect x="52" y="74" width="112" height="26" rx="7" fill="#ffffff" fillOpacity="0.05" />
@@ -172,7 +172,7 @@ function DextrussCover({ className }: CoverProps) {
   ];
   return (
     <svg viewBox={VB} className={className} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dextruss agent interface mockup">
-      <Window id={id} title="dextruss — agent" from={from} to={to}>
+      <Window id={id} title="dextruss · agent" from={from} to={to}>
         {/* slim icon rail */}
         <line x1="92" y1="60" x2="92" y2="332" stroke="#ffffff" strokeOpacity="0.08" />
         <rect x="60" y="76" width="20" height="20" rx="6" fill={from} fillOpacity="0.2" />
@@ -238,7 +238,7 @@ function ActtovCover({ className }: CoverProps) {
   ];
   return (
     <svg viewBox={VB} className={className} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Acttov console mockup">
-      <Window id={id} title="acttov — execution console" from={from} to={to}>
+      <Window id={id} title="acttov · support agent" from={from} to={to}>
         {/* left config list */}
         <line x1="186" y1="60" x2="186" y2="332" stroke="#ffffff" strokeOpacity="0.08" />
         <Txt x={56} y={82} size={10} o={0.4} w={700}>CONFIG</Txt>
@@ -280,7 +280,7 @@ function ActtovCover({ className }: CoverProps) {
         </g>
         {/* status bar */}
         <rect x="202" y="290" width="384" height="30" rx="9" fill="#ffffff" fillOpacity="0.03" />
-        <Txt x={214} y={309} size={9} o={0.4}>POST /v1/execute · multi-tenant · encrypted secrets</Txt>
+        <Txt x={214} y={309} size={9} o={0.5}>replay · 2,745 conversations · self-resolution 76.1% → 96.4%</Txt>
       </Window>
     </svg>
   );
@@ -334,12 +334,189 @@ function TradesCover({ className }: CoverProps) {
   );
 }
 
+/* ---- Wave: LiDAR floor plan + estimate line items ---------------------- */
+function WaveCover({ className }: CoverProps) {
+  const id = "wave";
+  const from = "#a78bfa";
+  const to = "#e879f9";
+  return (
+    <svg viewBox={VB} className={className} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wave interface mockup">
+      <Window id={id} title="wave · estimate" from={from} to={to}>
+        {/* floor plan */}
+        <Txt x={56} y={82} size={10} o={0.4} w={700}>FLOOR PLAN · LIDAR</Txt>
+        <rect x="56" y="94" width="250" height="222" rx="10" fill="#ffffff" fillOpacity="0.03" stroke="#ffffff" strokeOpacity="0.07" />
+        <g stroke={from} strokeOpacity="0.85" strokeWidth="3" fill={from} fillOpacity="0.06">
+          <rect x="76" y="114" width="110" height="90" />
+          <rect x="186" y="114" width="100" height="60" />
+          <rect x="186" y="174" width="100" height="122" />
+          <rect x="76" y="204" width="110" height="92" />
+        </g>
+        <rect x="120" y="201" width="22" height="6" fill="#0d1220" />
+        <rect x="183" y="140" width="6" height="18" fill="#0d1220" />
+        <Txt x={131} y={163} size={9} o={0.6} anchor="middle">Kitchen</Txt>
+        <Txt x={236} y={148} size={9} o={0.6} anchor="middle">Bath</Txt>
+        <Txt x={236} y={238} size={9} o={0.6} anchor="middle">Living</Txt>
+        <Txt x={131} y={254} size={9} o={0.6} anchor="middle">Bedroom</Txt>
+        {/* line items */}
+        <Txt x={326} y={82} size={10} o={0.4} w={700}>LINE ITEMS</Txt>
+        {[0, 1, 2, 3, 4].map((i) => {
+          const y = 94 + i * 30;
+          return (
+            <g key={i}>
+              <rect x="326" y={y} width="258" height="24" rx="7" fill="#ffffff" fillOpacity={i === 0 ? 0.07 : 0.04} />
+              <rect x="334" y={y + 7} width="34" height="10" rx="3" fill={from} fillOpacity="0.35" />
+              <Ln x={376} y={y + 9} w={[120, 96, 132, 88, 110][i]} o={0.22} />
+              <Ln x={546} y={y + 9} w={30} o={0.3} />
+            </g>
+          );
+        })}
+        {/* refinement agent */}
+        <rect x="326" y="250" width="258" height="66" rx="10" fill={from} fillOpacity="0.10" stroke={from} strokeOpacity="0.3" />
+        <circle cx="342" cy="266" r="6" fill={`url(#${id}-ac)`} />
+        <Txt x={354} y={270} size={9} o={0.7} c={from} w={700}>Refinement agent</Txt>
+        <Ln x={338} y={282} w={220} o={0.2} />
+        <Ln x={338} y={296} w={170} o={0.15} />
+      </Window>
+    </svg>
+  );
+}
+
+/* ---- Qove: AI end-to-end test run --------------------------------------- */
+function QoveCover({ className }: CoverProps) {
+  const id = "qove";
+  const from = "#fb7185";
+  const to = "#f472b6";
+  const tests = [
+    { ok: true, w: 150 },
+    { ok: true, w: 120 },
+    { ok: false, w: 170 },
+    { ok: true, w: 110 },
+    { ok: true, w: 140 },
+    { ok: true, w: 128 },
+  ];
+  return (
+    <svg viewBox={VB} className={className} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Qove test run mockup">
+      <Window id={id} title="qove · test run" from={from} to={to}>
+        <Txt x={56} y={82} size={10} o={0.4} w={700}>END-TO-END RUN</Txt>
+        {tests.map((t, i) => {
+          const y = 94 + i * 34;
+          const c = t.ok ? "#34d399" : from;
+          return (
+            <g key={i}>
+              <rect x="56" y={y} width="300" height="26" rx="8" fill="#ffffff" fillOpacity="0.04" stroke={t.ok ? "#ffffff" : from} strokeOpacity={t.ok ? 0.06 : 0.4} />
+              <circle cx="72" cy={y + 13} r="5" fill={c} />
+              <Ln x={86} y={y + 10} w={t.w} o={0.25} />
+              <Ln x={316} y={y + 10} w={28} o={0.15} />
+            </g>
+          );
+        })}
+        {/* browser preview */}
+        <Txt x={372} y={82} size={10} o={0.4} w={700}>AGENT VIEW</Txt>
+        <rect x="372" y="94" width="212" height="150" rx="10" fill="#070b12" stroke="#ffffff" strokeOpacity="0.08" />
+        <rect x="372" y="94" width="212" height="18" rx="9" fill="#ffffff" fillOpacity="0.04" />
+        <Ln x={388} y={126} w={120} o={0.3} h={8} />
+        <rect x="388" y="144" width="180" height="20" rx="6" fill="#ffffff" fillOpacity="0.06" />
+        <rect x="388" y="172" width="180" height="20" rx="6" fill="#ffffff" fillOpacity="0.06" />
+        <rect x="388" y="204" width="76" height="22" rx="7" fill={`url(#${id}-ac)`} />
+        <rect x="380" y="198" width="92" height="34" rx="9" fill="none" stroke={from} strokeOpacity="0.8" strokeDasharray="4 3" />
+        {/* summary */}
+        <rect x="372" y="256" width="212" height="60" rx="10" fill="#ffffff" fillOpacity="0.03" stroke="#ffffff" strokeOpacity="0.07" />
+        <Ln x={386} y={272} w={80} o={0.25} />
+        <rect x="386" y="290" width="150" height="8" rx="4" fill="#34d399" fillOpacity="0.6" />
+        <rect x="536" y="290" width="30" height="8" rx="4" fill={from} fillOpacity="0.7" />
+      </Window>
+    </svg>
+  );
+}
+
+/* ---- Casey: investigation board ----------------------------------------- */
+function CaseyCover({ className }: CoverProps) {
+  const id = "casey";
+  const from = "#fbbf24";
+  const to = "#facc15";
+  const nodes = [
+    { x: 330, y: 190, r: 16, main: true },
+    { x: 250, y: 130, r: 10 },
+    { x: 420, y: 120, r: 10 },
+    { x: 440, y: 240, r: 10 },
+    { x: 260, y: 270, r: 10 },
+    { x: 520, y: 180, r: 8 },
+    { x: 200, y: 200, r: 8 },
+  ];
+  return (
+    <svg viewBox={VB} className={className} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Casey investigation mockup">
+      <Window id={id} title="casey · investigation" from={from} to={to}>
+        <Txt x={56} y={82} size={10} o={0.4} w={700}>CASE BOARD</Txt>
+        {nodes.slice(1).map((n, i) => (
+          <line key={i} x1={nodes[0].x} y1={nodes[0].y} x2={n.x} y2={n.y} stroke={from} strokeOpacity="0.35" strokeWidth="1.5" />
+        ))}
+        <line x1="420" y1="120" x2="520" y2="180" stroke={from} strokeOpacity="0.2" strokeWidth="1.2" />
+        <line x1="250" y1="130" x2="200" y2="200" stroke={from} strokeOpacity="0.2" strokeWidth="1.2" />
+        {nodes.map((n, i) => (
+          <g key={i}>
+            <circle cx={n.x} cy={n.y} r={n.r} fill={n.main ? `url(#${id}-ac)` : "#ffffff"} fillOpacity={n.main ? 1 : 0.14} stroke={from} strokeOpacity={n.main ? 0 : 0.5} />
+            {!n.main && <Ln x={n.x - 22} y={n.y + n.r + 6} w={44} o={0.18} h={5} />}
+          </g>
+        ))}
+        {/* findings panel */}
+        <rect x="56" y="250" width="150" height="66" rx="10" fill={from} fillOpacity="0.10" stroke={from} strokeOpacity="0.3" />
+        <Txt x={68} y={268} size={9} o={0.7} c={from} w={700}>FINDINGS</Txt>
+        <Ln x={68} y={280} w={120} o={0.22} />
+        <Ln x={68} y={294} w={96} o={0.16} />
+        <rect x="430" y="286" width="154" height="30" rx="9" fill="#ffffff" fillOpacity="0.04" stroke="#ffffff" strokeOpacity="0.08" />
+        <Txt x={442} y={305} size={9} o={0.3}>Ask about this case…</Txt>
+      </Window>
+    </svg>
+  );
+}
+
+/* ---- pqcheckup: post-quantum readiness report --------------------------- */
+function PqcheckupCover({ className }: CoverProps) {
+  const id = "pqcheckup";
+  const from = "#60a5fa";
+  const to = "#818cf8";
+  const checks = ["Website: hybrid ML-KEM key exchange", "SSH key exchange", "Code scan", "Platform-specific fixes"];
+  return (
+    <svg viewBox={VB} className={className} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="pqcheckup report mockup">
+      <Window id={id} title="pqcheckup · report" from={from} to={to}>
+        {/* grade */}
+        <rect x="56" y="74" width="150" height="150" rx="14" fill="#ffffff" fillOpacity="0.04" stroke={from} strokeOpacity="0.35" />
+        <Txt x={131} y={92} size={9} o={0.45} anchor="middle" w={700}>PQ READINESS</Txt>
+        <Txt x={131} y={176} size={72} o={0.95} c={from} anchor="middle" w={800}>A</Txt>
+        <Txt x={131} y={208} size={9} o={0.4} anchor="middle">grades A to F</Txt>
+        {/* checks */}
+        <Txt x={226} y={82} size={10} o={0.4} w={700}>CHECKS</Txt>
+        {checks.map((c, i) => {
+          const y = 94 + i * 32;
+          return (
+            <g key={c}>
+              <rect x="226" y={y} width="358" height="24" rx="7" fill="#ffffff" fillOpacity="0.04" />
+              <circle cx="242" cy={y + 12} r="6" fill="#34d399" fillOpacity="0.9" />
+              <path d={`M${238.5} ${y + 12}l2.5 2.5 4-5`} stroke="#0d1220" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              <Txt x={256} y={y + 16} size={10} o={0.6}>{c}</Txt>
+            </g>
+          );
+        })}
+        {/* terminal */}
+        <rect x="56" y="240" width="528" height="76" rx="10" fill="#070b12" stroke="#ffffff" strokeOpacity="0.08" />
+        <Txt x={70} y={262} size={10} o={0.8} c={from}>$ pqcheckup scan example.com</Txt>
+        <Txt x={70} y={282} size={10} o={0.45}>exporting CycloneDX CBOM and SARIF…</Txt>
+        <Ln x={70} y={294} w={260} o={0.14} />
+      </Window>
+    </svg>
+  );
+}
+
 const COVERS: Record<string, (p: CoverProps) => React.ReactElement> = {
   clea: CleaCover,
   arcade: ArcadeCover,
   dextruss: DextrussCover,
   acttov: ActtovCover,
   trades: TradesCover,
+  wave: WaveCover,
+  qove: QoveCover,
+  casey: CaseyCover,
+  pqcheckup: PqcheckupCover,
 };
 
 export function Cover({ slug, className }: { slug: string; className?: string }) {

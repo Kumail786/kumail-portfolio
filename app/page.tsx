@@ -33,9 +33,6 @@ export default function Home() {
             <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="hover:text-accent">
               LinkedIn
             </a>
-            <a href={profile.links.upwork} target="_blank" rel="noreferrer" className="hover:text-accent">
-              Upwork
-            </a>
           </div>
         </div>
       </footer>

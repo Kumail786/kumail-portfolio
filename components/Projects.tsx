@@ -27,7 +27,7 @@ export function Projects() {
         <SectionHeading
           eyebrow="Selected Work"
           title="AI products, built to ship."
-          sub="A closer look at the platforms and agent systems I've helped design and deliver. Click any project for the deep dive."
+          sub="Live products I worked on, open source I created, and private client platforms. Each card says what the product is and what I built. Click any project for details."
         />
 
         <div className="grid gap-5 md:grid-cols-2">
@@ -54,6 +54,7 @@ export function Projects() {
                     <div>
                       <h3 className="text-xl font-semibold">{p.name}</h3>
                       <p className="mt-0.5 text-sm text-accent/90">{p.tagline}</p>
+                      <p className="mt-1.5 text-xs font-medium uppercase tracking-wider text-muted">{p.status}</p>
                     </div>
                     <ArrowUpRight
                       size={20}
@@ -111,7 +112,13 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">{project.category}</p>
           <h3 className="mt-2 text-2xl font-bold sm:text-3xl">{project.name}</h3>
           <p className="mt-1 text-accent/90">{project.tagline}</p>
-          <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">{project.summary}</p>
+          <p className="mt-2 text-xs font-medium uppercase tracking-wider text-muted">{project.status}</p>
+
+          <h4 className="mt-6 text-sm font-semibold uppercase tracking-wider text-foreground/90">The product</h4>
+          <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">{project.summary}</p>
+
+          <h4 className="mt-6 text-sm font-semibold uppercase tracking-wider text-foreground/90">What I built</h4>
+          <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">{project.role}</p>
 
           <h4 className="mt-7 text-sm font-semibold uppercase tracking-wider text-foreground/90">Highlights</h4>
           <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
@@ -123,23 +130,34 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             ))}
           </ul>
 
-          <h4 className="mt-7 text-sm font-semibold uppercase tracking-wider text-foreground/90">Stack</h4>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {project.stack.map((s) => (
-              <Tag key={s}>{s}</Tag>
-            ))}
-          </div>
+          {project.stack.length > 0 && (
+            <>
+              <h4 className="mt-7 text-sm font-semibold uppercase tracking-wider text-foreground/90">Stack</h4>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {project.stack.map((s) => (
+                  <Tag key={s}>{s}</Tag>
+                ))}
+              </div>
+            </>
+          )}
 
-          {project.href && (
-            <a
-              href={project.href}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-3 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition-transform hover:scale-[1.03]"
-            >
-              Visit site
-              <ArrowUpRight size={16} />
-            </a>
+          {project.links && project.links.length > 0 ? (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {project.links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-3 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition-transform hover:scale-[1.03]"
+                >
+                  {l.label}
+                  <ArrowUpRight size={16} />
+                </a>
+              ))}
+            </div>
+          ) : (
+            project.privateNote && <p className="mt-8 text-sm text-muted">{project.privateNote}</p>
           )}
         </div>
       </motion.div>
