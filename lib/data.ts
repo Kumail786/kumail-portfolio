@@ -83,7 +83,7 @@ export const experience: Job[] = [
   {
     role: "Senior Full-Stack Engineer",
     company: "H2AI (France)",
-    period: "2024 – 2026",
+    period: "2024 – 2025",
     location: "Remote",
     points: [
       "Built Arcade, a collaborative AI workspace for marketing intelligence (Next.js, FastAPI, MongoDB, Socket.io, Cognito): real-time collaboration and artifact editing across 5+ modules, with planner-based routing across 3+ LLM providers (Bedrock, Gemini), model fallback and cost tracking.",
