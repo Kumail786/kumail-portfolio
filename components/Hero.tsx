@@ -1,117 +1,51 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ArrowUpRight, MapPin } from "lucide-react";
-import { Github, Linkedin } from "./icons";
-import { profile, stats } from "@/lib/data";
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
-};
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } },
-};
-
-function StatValue({ value }: { value: string }) {
-  return <div className="text-3xl font-bold gradient-text sm:text-4xl">{value}</div>;
-}
+import { profile } from "@/lib/data";
+import { DotGrid } from "./DotGrid";
+import { Retest } from "./Retest";
 
 export function Hero() {
   return (
-    <section id="top" className="relative flex min-h-[100svh] items-center px-4 pt-28 pb-16">
-      <div className="mx-auto w-full max-w-5xl">
-        <motion.div variants={container} initial="hidden" animate="show">
-          <motion.div variants={item}>
-            <span className="float inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-4 py-1.5 text-sm text-muted shadow-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              Available for remote work
-            </span>
-          </motion.div>
-
-          <motion.h1
-            variants={item}
-            className="mt-6 text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl"
-          >
-            {profile.name}
-          </motion.h1>
-
-          <motion.p
-            variants={item}
-            className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl"
-          >
-            <span className="gradient-text">{profile.role}</span>
-            <span className="text-muted"> · {profile.focus}</span>
-          </motion.p>
-
-          <motion.p
-            variants={item}
-            className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
-          >
-            {profile.tagline}
-          </motion.p>
-
-          <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin size={15} className="text-accent" /> {profile.location}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-1 w-1 rounded-full bg-accent" /> {profile.availability}
-            </span>
-          </motion.div>
-
-          <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
-            <a
-              href="#contact"
-              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-3 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition-transform hover:scale-[1.03]"
-            >
-              Get in touch
-              <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    <section id="top" className="bg-signal">
+      <div className="shell grid items-center gap-x-14 gap-y-10 pt-10 pb-12 lg:min-h-[calc(100svh-3.75rem)] lg:grid-cols-[1fr_1.02fr] lg:py-10">
+        <div>
+          <h1 className="display text-[clamp(3rem,min(7vw,12.2svh),6.3rem)]">
+            I build AI agents, then <span className="whitespace-nowrap">crash-test</span> them before your customers do.
+          </h1>
+          <p className="mt-7 max-w-[34rem] text-lg sm:text-xl">
+            I&rsquo;m {profile.name}, a senior AI engineer with {profile.yearsExperience} years in software. I take AI
+            from impressive demo to dependable product, and I measure before I ship.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href="#work" className="bg-ink px-6 py-3.5 font-bold text-white hover:bg-ink-2">
+              See the work
             </a>
-            <a
-              href="#work"
-              className="inline-flex items-center gap-2 rounded-xl border border-black/10 bg-white/70 px-6 py-3 text-sm font-semibold transition-colors hover:border-accent/50 hover:text-accent"
-            >
-              View work
+            <a href={`mailto:${profile.email}`} className="link py-2 font-bold">
+              Email me
             </a>
-            <div className="ml-1 flex items-center gap-2">
-              <a
-                href={profile.links.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="grid h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/70 transition-colors hover:border-accent/50 hover:text-accent"
-              >
-                <Github size={18} />
-              </a>
-              <a
-                href={profile.links.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="grid h-11 w-11 place-items-center rounded-xl border border-black/10 bg-white/70 transition-colors hover:border-accent/50 hover:text-accent"
-              >
-                <Linkedin size={18} />
-              </a>
-            </div>
-          </motion.div>
+          </div>
+        </div>
 
-          <motion.div
-            variants={item}
-            className="mt-14 grid grid-cols-2 gap-4 border-t border-black/10 pt-8 sm:grid-cols-4"
+        <figure>
+          <Retest
+            onLoad
+            tone="signal"
+            oldSide={{ name: "Old agent", big: "654", small: "handed to staff. 76% resolved without a human." }}
+            newSide={{ name: "Rebuilt agent", big: "98", small: "handed to staff. 96% resolved without a human." }}
           >
-            {stats.map((s) => (
-              <div key={s.label}>
-                <StatValue value={s.value} />
-                <div className="mt-1 text-xs text-muted sm:text-sm">{s.label}</div>
-              </div>
-            ))}
-          </motion.div>
-        </motion.div>
+            <DotGrid
+              cols={61}
+              rows={45}
+              before={654}
+              after={98}
+              fresh={36}
+              tone="signal"
+              label="2,745 dots, one for each real past conversation. With the old agent 654 were handed to staff. With the rebuilt agent, 98 were."
+            />
+          </Retest>
+          <figcaption className="mt-4 text-[0.9375rem]">
+            A real pre-launch test: 2,745 past customer-support conversations, one dot each. Red dots had to be handed
+            to a person. Dot positions are illustrative; the counts are real.
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

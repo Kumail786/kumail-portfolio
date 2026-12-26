@@ -1,10 +1,18 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { pickFailures } from "@/lib/dots";
+import { mark } from "@/lib/mark";
 
-export const alt = "Kumail Raza · Senior AI Engineer";
+export const alt = "Kumail Raza, senior AI engineer. I build AI agents, then crash-test them before your customers do.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const archivo = await readFile(join(process.cwd(), "assets/Archivo-Condensed-ExtraBold.ttf"));
+  const cols = 100;
+  const rows = 9;
+  const fails = new Set(pickFailures(cols * rows, 32, 32, 0).after);
   return new ImageResponse(
     (
       <div
@@ -14,90 +22,32 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#05060a",
-          padding: "72px",
-          fontFamily: "sans-serif",
-          position: "relative",
+          background: "#ffd21f",
+          color: "#15171a",
+          padding: "56px 64px",
+          fontFamily: "Archivo",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: -170,
-            left: -130,
-            width: 540,
-            height: 540,
-            display: "flex",
-            background: "radial-gradient(circle, rgba(56,189,248,0.45), transparent 60%)",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            bottom: -210,
-            right: -130,
-            width: 580,
-            height: 580,
-            display: "flex",
-            background: "radial-gradient(circle, rgba(167,139,250,0.40), transparent 60%)",
-          }}
-        />
-
-        <div style={{ display: "flex", alignItems: "center" }}>
-          <div
-            style={{
-              width: 84,
-              height: 84,
-              borderRadius: 20,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              background: "linear-gradient(135deg, #38bdf8, #a78bfa)",
-              color: "#05060a",
-              fontSize: 44,
-              fontWeight: 800,
-              marginRight: 24,
-            }}
-          >
-            KR
-          </div>
-          <div style={{ display: "flex", color: "#9aa6b8", fontSize: 28 }}>
-            kumail.is-a.dev
-          </div>
+        <div style={{ display: "flex", alignItems: "center", fontSize: 38 }}>
+          {mark(58)}
+          <div style={{ display: "flex", marginLeft: 20 }}>Kumail Raza, senior AI engineer</div>
         </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", color: "#e7ecf3", fontSize: 100, fontWeight: 800, letterSpacing: -2 }}>
-            Kumail Raza
-          </div>
-          <div style={{ display: "flex", color: "#38bdf8", fontSize: 46, fontWeight: 700, marginTop: 6 }}>
-            Senior AI Engineer
-          </div>
-          <div style={{ display: "flex", color: "#9aa6b8", fontSize: 30, marginTop: 16, maxWidth: 920 }}>
-            I take AI from impressive demo to dependable product, and test it before customers see it.
-          </div>
+        <div style={{ display: "flex", fontSize: 112, lineHeight: 0.96, letterSpacing: -2, maxWidth: 1060 }}>
+          I build AI agents, then crash-test them before your customers do.
         </div>
-
-        <div style={{ display: "flex" }}>
-          {["AWS Bedrock", "AG2", "LangGraph", "FastAPI", "Next.js"].map((x) => (
-            <div
-              key={x}
-              style={{
-                display: "flex",
-                border: "1px solid rgba(255,255,255,0.16)",
-                color: "#cdd6e4",
-                fontSize: 24,
-                padding: "10px 20px",
-                borderRadius: 999,
-                marginRight: 14,
-              }}
-            >
-              {x}
-            </div>
+        <svg width="1072" height="98" viewBox={`0 0 ${cols * 10} ${rows * 10}`}>
+          {Array.from({ length: cols * rows }, (_, i) => (
+            <circle
+              key={i}
+              cx={(i % cols) * 10 + 5}
+              cy={Math.floor(i / cols) * 10 + 5}
+              r={fails.has(i) ? 4.2 : 1.9}
+              fill={fails.has(i) ? "#c9270a" : "#15171a"}
+            />
           ))}
-        </div>
+        </svg>
       </div>
     ),
-    { ...size }
+    { ...size, fonts: [{ name: "Archivo", data: archivo, weight: 800, style: "normal" }] },
   );
 }

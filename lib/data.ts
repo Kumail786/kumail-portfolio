@@ -48,11 +48,6 @@ export const skillGroups: { title: string; items: string[] }[] = [
   },
 ];
 
-export const marqueeSkills = [
-  "AWS Bedrock", "Claude", "AgentCore", "AG2", "LangGraph", "RAG", "MCP", "Evaluation", "Python",
-  "FastAPI", "TypeScript", "Next.js", "AWS CDK", "PostgreSQL", "Pinecone", "Docker",
-];
-
 export type Job = {
   role: string;
   company: string;
@@ -147,7 +142,6 @@ export type Project = {
   links?: ProjectLink[];
   /** Shown instead of links for private products. */
   privateNote?: string;
-  accent: string;
 };
 
 export const projects: Project[] = [
@@ -174,7 +168,6 @@ export const projects: Project[] = [
     stack: ["Claude", "LLM agents", "iOS LiDAR scanning", "PDF export"],
     tags: ["Claude", "Agents", "iOS LiDAR"],
     links: [{ label: "buildwithwave.com", href: "https://buildwithwave.com" }],
-    accent: "from-violet-500/25 to-fuchsia-400/10",
   },
   {
     slug: "acttov",
@@ -199,7 +192,6 @@ export const projects: Project[] = [
     stack: ["AWS Bedrock (Claude)", "Bedrock AgentCore", "AG2", "Mastra", "LangGraph", "Pinecone", "AWS CDK"],
     tags: ["AG2", "Replay eval", "Bedrock"],
     privateNote: "Private platform, no public link.",
-    accent: "from-sky-500/25 to-cyan-400/10",
   },
   {
     slug: "dextruss",
@@ -224,7 +216,6 @@ export const projects: Project[] = [
     stack: ["Bedrock AgentCore", "AG2", "LangGraph", "Pinecone", "AWS CDK", "ECS Fargate", "RDS PostgreSQL", "GitHub Actions"],
     tags: ["AgentCore", "Multi-tenant", "AWS CDK"],
     privateNote: "Private platform, no public link.",
-    accent: "from-emerald-500/25 to-teal-400/10",
   },
   {
     slug: "support-agent-bench",
@@ -246,7 +237,6 @@ export const projects: Project[] = [
     stack: ["Python", "Claude", "tau2-bench"],
     tags: ["AI agents", "Testing", "Open source"],
     links: [{ label: "GitHub", href: "https://github.com/Kumail786/support-agent-bench" }],
-    accent: "from-teal-500/25 to-emerald-400/10",
   },
   {
     slug: "llm-gateway-bench",
@@ -268,7 +258,6 @@ export const projects: Project[] = [
     stack: ["Python", "FastAPI", "Redis", "Prometheus"],
     tags: ["Reliability", "Cost", "Open source"],
     links: [{ label: "GitHub", href: "https://github.com/Kumail786/llm-gateway-bench" }],
-    accent: "from-indigo-500/25 to-violet-400/10",
   },
   {
     slug: "mcp-guard",
@@ -290,7 +279,6 @@ export const projects: Project[] = [
     stack: ["Python", "MCP"],
     tags: ["AI safety", "MCP", "Open source"],
     links: [{ label: "GitHub", href: "https://github.com/Kumail786/mcp-guard" }],
-    accent: "from-red-500/25 to-orange-400/10",
   },
   {
     slug: "evalgate",
@@ -311,7 +299,6 @@ export const projects: Project[] = [
     stack: ["Python", "Claude", "GitHub Actions"],
     tags: ["AI quality", "Release gate", "Open source"],
     links: [{ label: "GitHub", href: "https://github.com/Kumail786/evalgate" }],
-    accent: "from-lime-500/25 to-green-400/10",
   },
   {
     slug: "pqcheckup",
@@ -338,7 +325,6 @@ export const projects: Project[] = [
       { label: "pqcheckup.com", href: "https://pqcheckup.com" },
       { label: "GitHub", href: "https://github.com/Kumail786/pqcheckup" },
     ],
-    accent: "from-blue-500/25 to-indigo-400/10",
   },
   {
     slug: "qove",
@@ -355,7 +341,6 @@ export const projects: Project[] = [
     stack: [],
     tags: ["AI QA", "100+ commits"],
     links: [{ label: "qove.ai", href: "https://qove.ai" }],
-    accent: "from-rose-500/25 to-pink-400/10",
   },
   {
     slug: "casey",
@@ -372,7 +357,6 @@ export const projects: Project[] = [
     stack: [],
     tags: ["AI investigations", "100+ commits"],
     links: [{ label: "usecasey.com", href: "https://usecasey.com" }],
-    accent: "from-amber-500/25 to-yellow-400/10",
   },
   {
     slug: "clea",
@@ -396,7 +380,6 @@ export const projects: Project[] = [
     stack: ["Next.js", "FastAPI", "AWS Bedrock (Claude)", "Turborepo", "AWS CDK", "GitHub Actions"],
     tags: ["Next.js", "FastAPI", "Bedrock"],
     privateNote: "Private client product, no public link.",
-    accent: "from-fuchsia-500/25 to-purple-400/10",
   },
   {
     slug: "arcade",
@@ -419,7 +402,6 @@ export const projects: Project[] = [
     stack: ["Next.js", "FastAPI", "MongoDB", "Socket.io", "AWS Cognito", "AWS Bedrock", "Gemini"],
     tags: ["Next.js", "FastAPI", "Multi-LLM"],
     privateNote: "Private client product, no public link.",
-    accent: "from-orange-500/25 to-amber-400/10",
   },
 ];
 

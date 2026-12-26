@@ -1,87 +1,36 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Mail, ArrowUpRight } from "lucide-react";
-import { Github, Linkedin } from "./icons";
-import { Reveal } from "./ui";
 import { profile } from "@/lib/data";
-
-const socials = [
-  { label: "Email", href: `mailto:${profile.email}`, icon: Mail, value: profile.email },
-  { label: "LinkedIn", href: profile.links.linkedin, icon: Linkedin, value: "in/kumail-raza-rawjani" },
-  { label: "GitHub", href: profile.links.github, icon: Github, value: "Kumail786" },
-];
+import { CopyEmail } from "./CopyEmail";
 
 export function Contact() {
   return (
-    <section id="contact" className="relative px-4 py-24">
-      <div className="mx-auto max-w-5xl">
-        <Reveal>
-          <div className="card-glow glass relative overflow-hidden rounded-3xl p-8 sm:p-14">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-40 blur-3xl"
-              style={{ background: "radial-gradient(circle, #38bdf8, transparent 60%)" }}
-            />
-            <div className="relative">
-              <p className="mb-3 text-sm font-medium uppercase tracking-[0.25em] text-accent">
-                Contact
-              </p>
-              <h2 className="max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-                Let&#39;s build something{" "}
-                <span className="gradient-text">worth shipping.</span>
-              </h2>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                Open to senior AI engineering roles. Fully remote from Karachi (GMT+5), covering a
-                full EU workday and about 6 hours of US overlap.
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-3 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition-transform hover:scale-[1.03]"
-                >
-                  Say hello
-                  <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-                <a
-                  href={profile.links.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-black/10 bg-white/70 px-6 py-3 text-sm font-semibold transition-colors hover:border-accent/50 hover:text-accent"
-                >
-                  Connect on LinkedIn
-                </a>
-              </div>
-
-              <div className="mt-10 grid gap-3 sm:grid-cols-2">
-                {socials.map((s, i) => {
-                  const Icon = s.icon;
-                  return (
-                    <motion.a
-                      key={s.label}
-                      href={s.href}
-                      target={s.href.startsWith("http") ? "_blank" : undefined}
-                      rel="noreferrer"
-                      whileHover={{ x: 4 }}
-                      transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                      className="flex items-center gap-4 rounded-xl border border-black/10 bg-white/70 px-5 py-4 transition-colors hover:border-accent/50"
-                      style={{ transitionDelay: `${i * 40}ms` }}
-                    >
-                      <span className="grid h-10 w-10 place-items-center rounded-lg bg-accent/10 text-accent">
-                        <Icon size={18} />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-sm font-medium">{s.label}</span>
-                        <span className="block truncate text-xs text-muted">{s.value}</span>
-                      </span>
-                    </motion.a>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </Reveal>
+    <section id="contact" className="bg-signal">
+      <div className="shell py-20 sm:py-28">
+        <h2 className="display max-w-5xl text-[clamp(3rem,7.4vw,7rem)]">Have an AI product that needs to hold up?</h2>
+        <p className="mt-6 max-w-2xl text-lg sm:text-xl">
+          I&rsquo;m open to remote senior AI engineering roles. Email is the fastest way to reach me.
+        </p>
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a
+            href={`mailto:${profile.email}`}
+            className="link text-[clamp(1.25rem,3.4vw,2.5rem)] font-bold tracking-tight break-all"
+          >
+            {profile.email}
+          </a>
+          <CopyEmail email={profile.email} />
+        </div>
+        <div className="mt-14 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 border-t-2 border-ink pt-6">
+          <p>
+            {profile.location}. {profile.availability}.
+          </p>
+          <p className="flex gap-6">
+            <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="link py-1 font-bold">
+              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a href={profile.links.github} target="_blank" rel="noreferrer" className="link py-1 font-bold">
+              GitHub<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   );

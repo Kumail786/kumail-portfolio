@@ -1,157 +1,150 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f7f8fe;
-  --foreground: #0e1526;
-  --muted: #5a6579;
-  --card: rgba(255, 255, 255, 0.66);
-  --border: rgba(14, 21, 38, 0.10);
-  --accent: #7c3aed;   /* violet */
-  --accent-2: #ec4899; /* pink */
-  --accent-3: #0ea5e9; /* sky */
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-2: var(--accent-2);
-  --color-accent-3: var(--accent-3);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-* {
-  border-color: var(--border);
+/*
+  Idea: the crash-test track. Yellow and black come from the quartered
+  targets stuck on crash-test cars. Red only ever means "this one failed".
+*/
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #15171a;
+  --color-ink-2: #23262b;
+  --color-steel: #4d5359;
+  --color-mist: #eceeef;
+  --color-line: #c9cdd1;
+  --color-haze: #b4bac0;
+  --color-signal: #ffd21f;
+  --color-fail: #c9270a;
+  --color-fail-lit: #ff6a4a;
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 62px;
+  background: var(--color-signal);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+}
+
+/* Condensed, heavy cut of the same family: the lettering on test rigs. */
+.display {
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+.shell {
+  width: min(100% - 2.5rem, 80rem);
+  margin-inline: auto;
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--accent) 26%, transparent);
-  color: var(--foreground);
+  background: var(--color-ink);
+  color: var(--color-signal);
 }
 
-::-webkit-scrollbar {
-  width: 11px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--accent) 28%, #cbd5e1);
-  border-radius: 9999px;
-  border: 3px solid var(--background);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in oklab, var(--accent) 45%, #cbd5e1);
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
 }
 
-/* animated vibrant gradient text */
-.gradient-text {
-  background: linear-gradient(100deg, var(--accent), var(--accent-3), var(--accent-2), var(--accent));
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: text-pan 8s linear infinite;
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness 0.15s;
 }
-@keyframes text-pan {
-  to { background-position: 300% 50%; }
+.link:hover {
+  text-decoration-thickness: 4px;
 }
 
-/* light glass surface */
-.glass {
-  background: var(--card);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: 0 10px 34px rgba(14, 21, 38, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+/* ---------- Header target: rolls as the page is read ---------- */
+@supports (animation-timeline: scroll()) {
+  .roll {
+    animation: roll linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes roll {
+  to { transform: rotate(720deg); }
 }
 
-/* colored glow border on hover */
-.card-glow {
-  position: relative;
-  isolation: isolate;
+/* ---------- Retest: one dot per conversation, old agent against new ---------- */
+.retest .old,
+.retest .new,
+.retest .sled {
+  transition: clip-path 1.6s cubic-bezier(0.5, 0, 0.2, 1), transform 1.6s cubic-bezier(0.5, 0, 0.2, 1);
 }
-.card-glow::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1.4px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-3) 45%, var(--accent-2));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  z-index: -1;
+.retest .old { clip-path: inset(0 0 0 100%); }
+.retest .new { clip-path: inset(0 0 0 0); }
+.retest .sled { transform: translateX(100%); }
+
+.retest[data-view="old"] .old { clip-path: inset(0 0 0 0); }
+.retest[data-view="old"] .new { clip-path: inset(0 100% 0 0); }
+.retest[data-view="old"] .sled { transform: translateX(0); }
+
+/* The hero plays once on load in plain CSS, so it never waits for JavaScript. */
+.retest[data-view="auto"] .old { animation: old-out 2.2s 1.1s cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+.retest[data-view="auto"] .new { animation: new-in 2.2s 1.1s cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+.retest[data-view="auto"] .sled { animation: sled 2.2s 1.1s cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+@keyframes old-out { from { clip-path: inset(0 0 0 0); } }
+@keyframes new-in { from { clip-path: inset(0 100% 0 0); } }
+@keyframes sled { from { transform: translateX(0); } }
+
+/* ---------- Charts that play once when scrolled to ---------- */
+/* Without JavaScript, data-play is never set and the finished chart shows. */
+.play[data-play="wait"] .req { transform: translate(24px, 60px); }
+.play[data-play="go"] .req { animation: req 1.5s linear backwards; animation-delay: calc(var(--i) * 0.22s); }
+.play[data-play="go"] .req-fail { animation: req-fail 2.6s linear backwards; animation-delay: calc(var(--i) * 0.22s); }
+@keyframes req {
+  0% { transform: translate(24px, 60px); }
+  80% { transform: translate(420px, 60px); }
 }
-.card-glow:hover::before {
-  opacity: 0.9;
-}
-.card-glow:hover {
-  box-shadow: 0 18px 50px rgba(124, 58, 237, 0.14);
+@keyframes req-fail {
+  0% { transform: translate(24px, 60px); fill: var(--color-white); }
+  28% { transform: translate(236px, 60px); fill: var(--color-white); }
+  32%, 48% { transform: translate(236px, 60px); fill: var(--color-fail-lit); }
+  62% { transform: translate(236px, 160px); fill: var(--color-fail-lit); }
+  66% { transform: translate(236px, 160px); fill: var(--color-signal); }
+  90% { transform: translate(420px, 160px); fill: var(--color-signal); }
 }
 
-/* drifting aurora blobs (vibrant on light) */
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  33% { transform: translate3d(5%, -7%, 0) scale(1.12); }
-  66% { transform: translate3d(-6%, 5%, 0) scale(0.94); }
-}
-.aurora {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(70px);
-  opacity: 0.55;
-  will-change: transform;
-  animation: drift 20s ease-in-out infinite;
-  mix-blend-mode: multiply;
+.play[data-play="wait"] .act { transform: translateX(-60px); opacity: 0; }
+.play[data-play="go"] .act { animation: act 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--i) * 0.045s); }
+@keyframes act {
+  from { transform: translateX(-60px); opacity: 0; }
 }
 
-/* marquee */
-@keyframes scroll-x {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-track {
-  animation: scroll-x 32s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
+.play[data-play="wait"] .hit { transform: rotate(-90deg) scale(0.4); opacity: 0; }
+.play[data-play="go"] .hit { animation: hit 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; animation-delay: calc(var(--i) * 0.13s); }
+.hit { transform-box: fill-box; transform-origin: center; }
+@keyframes hit {
+  from { transform: rotate(-90deg) scale(0.4); opacity: 0; }
 }
 
-/* soft float */
-@keyframes floaty {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-.float {
-  animation: floaty 6s ease-in-out infinite;
-}
+/* ---------- Disclosure ---------- */
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+details .pm-v { transition: transform 0.2s; transform-origin: center; }
+details[open] .pm-v { transform: scaleY(0); }
 
-/* subtle grid overlay for light */
-.grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(14, 21, 38, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(14, 21, 38, 0.045) 1px, transparent 1px);
-  background-size: 46px 46px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
-}
+.shot img { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+a.shot:hover img { transform: scale(1.015); }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora, .marquee-track, .gradient-text, .float { animation: none; }
   html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

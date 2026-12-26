@@ -1,100 +1,54 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { profile } from "@/lib/data";
+import { Target } from "./Target";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
-  { href: "#work", label: "Work" },
-  { href: "#contact", label: "Contact" },
+  { id: "work", label: "Work" },
+  { id: "tests", label: "Tests" },
+  { id: "experience", label: "Experience" },
+  { id: "about", label: "About" },
 ];
 
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [here, setHere] = useState("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setHere(e.target.id);
+      },
+      { rootMargin: "-30% 0px -65% 0px" },
+    );
+    document.querySelectorAll("main > section[id]").forEach((s) => io.observe(s));
+    return () => io.disconnect();
   }, []);
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4"
-    >
-      <nav
-        className={`flex w-full max-w-5xl items-center justify-between rounded-2xl px-4 py-3 transition-all duration-300 sm:px-6 ${
-          scrolled ? "glass" : "border border-transparent"
-        }`}
-      >
-        <a href="#top" className="group flex items-center gap-2 font-semibold tracking-tight">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 text-sm font-bold text-white shadow-sm shadow-accent/30">
-            KR
-          </span>
-          <span className="hidden sm:inline">Kumail Raza</span>
+    <header className="sticky top-0 z-50 border-b-2 border-ink bg-signal">
+      <nav aria-label="Main" className="shell flex h-15 items-center justify-between gap-3">
+        <a href="#top" className="flex items-center gap-2.5 py-2 font-bold">
+          <Target className="roll size-8" />
+          <span className="sr-only sm:not-sr-only">Kumail Raza</span>
         </a>
-
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="flex items-center gap-0.5 text-[0.9375rem] font-medium sm:gap-3">
           {links.map((l) => (
             <a
-              key={l.href}
-              href={l.href}
-              className="rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:text-accent"
+              key={l.id}
+              href={`#${l.id}`}
+              aria-current={here === l.id ? "location" : undefined}
+              className={`px-2 py-3 underline-offset-8 hover:underline aria-[current]:underline aria-[current]:decoration-[3px] ${
+                { about: "max-[27rem]:hidden", experience: "max-[22.4rem]:hidden" }[l.id] ?? ""
+              }`}
             >
               {l.label}
             </a>
           ))}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <a
-            href={profile.links.github}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden rounded-lg border border-black/10 bg-white/70 px-4 py-2 text-sm font-medium transition-all hover:border-accent/50 hover:text-accent sm:inline-block"
-          >
-            GitHub
+          <a href="#contact" className="ml-1 bg-ink px-3.5 py-2.5 font-bold text-signal hover:bg-ink-2 sm:px-5">
+            Contact
           </a>
-          <button
-            onClick={() => setOpen((v) => !v)}
-            className="grid h-9 w-9 place-items-center rounded-lg border border-black/10 bg-white/70 md:hidden"
-            aria-label="Toggle menu"
-          >
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
         </div>
       </nav>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="glass absolute top-20 w-[calc(100%-2rem)] max-w-5xl rounded-2xl p-2 md:hidden"
-          >
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="block rounded-lg px-4 py-3 text-sm text-muted transition-colors hover:bg-black/5 hover:text-accent"
-              >
-                {l.label}
-              </a>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }
