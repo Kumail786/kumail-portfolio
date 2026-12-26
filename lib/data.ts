@@ -184,7 +184,7 @@ export const projects: Project[] = [
     features: [
       "Replay benchmark of 2,745 production conversations gated the launch",
       "Self-resolution (no human handoff) rose from 76.1% to 96.4%",
-      "Escalations fell from 654 to 98: 593 conversations fixed, 36 regressed",
+      "Handoffs to a person fell from 654 to 98",
       "LangGraph routing, AG2 agent loops, Pinecone retrieval tools, SSE token streaming",
       "AES-256-GCM secret encryption with key rotation",
       "Bedrock Guardrails and CloudWatch/X-Ray tracing",
