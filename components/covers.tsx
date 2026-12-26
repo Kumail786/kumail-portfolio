@@ -507,6 +507,62 @@ function PqcheckupCover({ className }: CoverProps) {
   );
 }
 
+/* ---- open-source projects: headline result plus supporting facts -------- */
+type ResultSpec = { title: string; from: string; to: string; value: string; label: string; rows: [string, string][]; note: string };
+const RESULTS: Record<string, ResultSpec> = {
+  "support-agent-bench": {
+    title: "support agent · test results", from: "#2dd4bf", to: "#34d399",
+    value: "½", label: "needless handoffs",
+    rows: [["Needless handoffs, before", "33 of 180"], ["Needless handoffs, after", "17 of 180"], ["Conversations tested", "672"]],
+    note: "Solved just as many customer requests",
+  },
+  "llm-gateway-bench": {
+    title: "gateway · 3-hour test", from: "#818cf8", to: "#a78bfa",
+    value: "99.98%", label: "requests succeeded",
+    rows: [["Requests served", "1M+"], ["Provider calls failing", "1 in 10"], ["Double charges", "0"]],
+    note: "Switches provider automatically when one fails",
+  },
+  "mcp-guard": {
+    title: "mcp-guard · decisions", from: "#f87171", to: "#fb923c",
+    value: "80%", label: "harmful actions stopped",
+    rows: [["Harmful actions tested", "13,400"], ["Actions handled", "5M+"], ["Risky actions", "ask a person"]],
+    note: "Every decision is logged",
+  },
+  evalgate: {
+    title: "evalgate · release check", from: "#a3e635", to: "#4ade80",
+    value: "7 / 10", label: "quality drops caught",
+    rows: [["False alarms", "0"], ["Simulated releases", "1.4M"], ["Human judgments checked", "4,600+"]],
+    note: "Blocks the release when quality drops",
+  },
+};
+function resultCover(id: string) {
+  const r = RESULTS[id];
+  return function ResultCover({ className }: CoverProps) {
+    return (
+      <svg viewBox={VB} className={className} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={`${r.value} ${r.label}`}>
+        <Window id={id} title={r.title} from={r.from} to={r.to}>
+          <rect x="56" y="76" width="216" height="186" rx="14" fill="#ffffff" fillOpacity="0.04" stroke={r.from} strokeOpacity="0.35" />
+          <Txt x={164} y={184} size={r.value.length > 5 ? 50 : 64} o={0.95} c={r.from} anchor="middle" w={800}>{r.value}</Txt>
+          <Txt x={164} y={216} size={13} o={0.6} anchor="middle">{r.label}</Txt>
+          {r.rows.map(([k, v], i) => {
+            const y = 76 + i * 64;
+            return (
+              <g key={k}>
+                <rect x="290" y={y} width="294" height="58" rx="10" fill="#ffffff" fillOpacity="0.04" />
+                <Txt x={306} y={y + 34} size={13} o={0.6}>{k}</Txt>
+                <Txt x={568} y={y + 35} size={16} o={0.9} anchor="end" w={700}>{v}</Txt>
+              </g>
+            );
+          })}
+          <rect x="56" y="278" width="528" height="36" rx="10" fill="#070b12" stroke="#ffffff" strokeOpacity="0.08" />
+          <circle cx="76" cy="296" r="5" fill={r.from} />
+          <Txt x={92} y={300} size={13} o={0.65}>{r.note}</Txt>
+        </Window>
+      </svg>
+    );
+  };
+}
+
 const COVERS: Record<string, (p: CoverProps) => React.ReactElement> = {
   clea: CleaCover,
   arcade: ArcadeCover,
@@ -517,6 +573,10 @@ const COVERS: Record<string, (p: CoverProps) => React.ReactElement> = {
   qove: QoveCover,
   casey: CaseyCover,
   pqcheckup: PqcheckupCover,
+  "support-agent-bench": resultCover("support-agent-bench"),
+  "llm-gateway-bench": resultCover("llm-gateway-bench"),
+  "mcp-guard": resultCover("mcp-guard"),
+  evalgate: resultCover("evalgate"),
 };
 
 export function Cover({ slug, className }: { slug: string; className?: string }) {

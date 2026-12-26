@@ -33,8 +33,7 @@ export function Contact() {
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
                 Open to senior AI engineering roles. Fully remote from Karachi (GMT+5), covering a
-                full EU workday and about 6 hours of US overlap, or relocation to the UAE, Saudi Arabia
-                or Qatar.
+                full EU workday and about 6 hours of US overlap.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">

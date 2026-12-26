@@ -12,13 +12,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE = "https://kumail-portfolio-three.vercel.app";
+const SITE = "https://kumail.is-a.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
+  alternates: { canonical: "/" },
   title: "Kumail Raza | Senior AI Engineer",
   description:
-    "Senior AI engineer with 7 years in software. Production LLM agents, evaluation and full-stack delivery on AWS Bedrock (Claude), AG2, LangGraph, FastAPI and Next.js. Open to remote roles.",
+    "Senior AI engineer with 7 years of building software products. I take AI agents from demo to dependable product: tested before launch, safe, and affordable to run. Open to remote roles.",
   keywords: [
     "Kumail Raza",
     "Senior AI Engineer",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kumail Raza | Senior AI Engineer",
     description:
-      "Senior AI Engineer · LLM agents, evaluation, full-stack. Open to remote roles.",
+      "Senior AI Engineer · AI agents and the systems that make them reliable. Open to remote roles.",
     url: SITE,
     siteName: "Kumail Raza",
     type: "website",
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Kumail Raza | Senior AI Engineer",
-    description: "Senior AI Engineer · LLM agents, evaluation, full-stack.",
+    description: "Senior AI Engineer · AI agents and the systems that make them reliable.",
   },
 };
 

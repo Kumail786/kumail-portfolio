@@ -1,11 +1,11 @@
 export const profile = {
   name: "Kumail Raza",
   role: "Senior AI Engineer",
-  focus: "LLM agents, evaluation, full-stack",
+  focus: "AI agents and the systems that make them reliable",
   tagline:
-    "I build production LLM agents and the systems around them: multi-agent orchestration, tool calling, RAG, guardrails and replay-based evaluation, with full-stack delivery in Python, TypeScript and Next.js on AWS.",
+    "I take AI from impressive demo to dependable product: customer-support agents, AI estimating tools, and the safety, cost and reliability layers behind them. I measure before I ship, so teams know an AI change helps before customers see it.",
   location: "Karachi, Pakistan (GMT+5)",
-  availability: "Remote, or relocation to UAE, Saudi Arabia, Qatar",
+  availability: "Remote: full EU workday, about 6 hours of US overlap",
   yearsExperience: "7",
   email: "kumailrawjani900@gmail.com",
   links: {
@@ -16,8 +16,8 @@ export const profile = {
 
 export const stats = [
   { value: "7", label: "Years in software" },
-  { value: "2,745", label: "Real conversations replayed before an agent launch" },
-  { value: "76% → 96%", label: "Support agent self-resolution after the rebuild" },
+  { value: "2,745", label: "Real conversations used to test a support agent before launch" },
+  { value: "76% → 96%", label: "Conversations resolved without handing off to a human" },
   { value: "10K+", label: "Active customers on a resale app I built features for" },
 ];
 
@@ -71,13 +71,11 @@ export const experience: Job[] = [
     location: "Remote",
     current: true,
     points: [
-      "Ported the Acttov customer-support agent from Mastra to AG2 on AWS Bedrock and gated the launch with a replay benchmark of 2,745 production conversations. Self-resolution (no human handoff) rose from 76.1% to 96.4% and escalations fell from 654 to 98, with 593 conversations fixed and 36 regressed.",
-      "Built multi-tenant enterprise agent platforms (Dextruss, Acttov) on Bedrock AgentCore: LangGraph routing, AG2 agent loops, Pinecone retrieval tools and SSE token streaming, with tenant isolation across 13+ data models.",
-      "Provisioned both platforms in AWS CDK (ECS Fargate, RDS PostgreSQL, Step Functions, EventBridge, per-tenant KMS) and shipped through migration-gated GitHub Actions deployments backed by 75+ automated test suites.",
-      "Met enterprise security reviews with SSO across Cognito, Google and Microsoft Entra ID, AES-256-GCM secret encryption with key rotation, Bedrock Guardrails and CloudWatch/X-Ray tracing.",
-      "Wave (buildwithwave.com), AI estimating for property restoration: built the line-item code assigner and the refinement agent, where Claude runs the conversation and a deterministic pricing engine does the arithmetic, plus floor-plan assembly in the iPhone LiDAR scanning app.",
-      "Traced a scan-merge bug (rooms captured after the app was backgrounded were drawn separately) to wall matching that demanded exact coincidence. Rescored on overlap, bearing and wall-thickness gap and fixed it in both the iOS app and the PDF export, using real device captures as fixtures.",
-      "Most senior engineer on the development team. Also shipped on Qove (qove.ai, AI end-to-end QA) and Casey (usecasey.com, AI investigations), 100+ commits each.",
+      "Rebuilt a client's AI customer-support agent and tested it on 2,745 real past conversations before launch. Conversations resolved without handing off to a human rose from 76% to 96%, and handoffs to staff fell from 654 to 98.",
+      "Built two enterprise AI platforms (Dextruss and Acttov) that serve several client companies from one system, with each company's data kept separate, company sign-in (Microsoft, Google) and the security controls large customers ask for.",
+      "Built the AI behind Wave (buildwithwave.com), an estimating tool for property-damage restoration: a contractor describes the job, AI drafts the line items, and a fixed pricing engine does the math so every estimate is consistent and auditable for insurers.",
+      "Fixed a long-standing bug in Wave's iPhone room scanner that split multi-room homes into separate drawings, in both the app and its PDF reports.",
+      "Most senior engineer on the development team; also delivered features for Qove (AI quality testing) and Casey (AI investigations).",
     ],
   },
   {
@@ -86,8 +84,8 @@ export const experience: Job[] = [
     period: "2024 – 2025",
     location: "Remote",
     points: [
-      "Built Arcade, a collaborative AI workspace for marketing intelligence (Next.js, FastAPI, MongoDB, Socket.io, Cognito): real-time collaboration and artifact editing across 5+ modules, with planner-based routing across 3+ LLM providers (Bedrock, Gemini), model fallback and cost tracking.",
-      "Built CLEA, a conversational research platform (Next.js, FastAPI, Bedrock Claude, Turborepo, AWS CDK): streaming Claude research interviews with voice, image and PDF input, RBAC across 5 roles, 19 versioned migrations and 50+ pytest suites, deployed to staging and production via GitHub Actions.",
+      "Built Arcade, a shared AI workspace where marketing research teams work on the same documents in real time. It picks between several AI providers, switches automatically if one fails, and tracks AI spend.",
+      "Built CLEA, a platform that runs customer research interviews automatically by text or voice, with images and documents, from a single codebase taken to production.",
     ],
   },
   {
@@ -96,7 +94,7 @@ export const experience: Job[] = [
     period: "Jan 2023 – 2024",
     location: "Remote",
     points: [
-      "Built iOS and Android features for an eBay-style resale platform with 10K+ active customers, where sellers photograph thrift-store finds and the app creates eBay listings automatically.",
+      "Built features for the iOS and Android apps of a resale marketplace with 10,000+ active customers, where sellers photograph thrift-store finds and the app lists them on eBay automatically.",
     ],
   },
   {
@@ -104,7 +102,7 @@ export const experience: Job[] = [
     company: "Kokopelli",
     period: "Jan 2022 – Nov 2022",
     location: "Remote",
-    points: ["Built and maintained full-stack web applications for a remote product team."],
+    points: ["Built and maintained web applications for a US product team."],
   },
   {
     role: "Software Engineer",
@@ -160,7 +158,7 @@ export const projects: Project[] = [
     category: "Applied AI · Agents",
     status: "Live product · BetterFuture Labs",
     blurb:
-      "A BetterFuture Labs product for property restoration estimates. I built the line-item code assigner, the refinement agent and floor-plan assembly in the iPhone LiDAR scanning app.",
+      "A contractor describes the job, AI drafts the line items, and a fixed pricing engine does the math, so every estimate is consistent. I built the AI and the floor plans in its iPhone room scanner.",
     summary:
       "Wave is AI estimating software for property restoration, built at BetterFuture Labs. It pairs an iPhone LiDAR scanning app with an AI estimating flow. The product belongs to the company; the parts below are the ones I built.",
     role:
@@ -181,11 +179,11 @@ export const projects: Project[] = [
   {
     slug: "acttov",
     name: "Acttov",
-    tagline: "Customer-support agent, launched behind a replay benchmark",
+    tagline: "Customer-support agent, tested before launch",
     category: "Applied AI · Evaluation",
     status: "Private platform · BetterFuture Labs",
     blurb:
-      "I ported a customer-support agent from Mastra to AG2 on AWS Bedrock and only launched it after replaying 2,745 real conversations. Self-resolution went from 76% to 96%.",
+      "I rebuilt a customer-support agent and only launched it after testing on 2,745 real past conversations. Those resolved without a human handoff went from 76% to 96%.",
     summary:
       "Acttov is a multi-tenant enterprise agent platform at BetterFuture Labs, with a customer-support agent running on it. It is private, so there is no public link.",
     role:
@@ -206,11 +204,11 @@ export const projects: Project[] = [
   {
     slug: "dextruss",
     name: "Dextruss",
-    tagline: "Multi-tenant enterprise agent platform",
+    tagline: "AI agent platform for several companies",
     category: "Applied AI · Platform",
     status: "Private platform · BetterFuture Labs",
     blurb:
-      "An enterprise agent platform on Bedrock AgentCore that I built at BetterFuture Labs, with tenant isolation across 13+ data models.",
+      "One AI platform serving several client companies, with each company's data kept separate, company sign-in and the security controls large customers ask for.",
     summary:
       "Dextruss is a multi-tenant enterprise agent platform at BetterFuture Labs. It shares its foundations with Acttov. It is private, so there is no public link.",
     role:
@@ -229,13 +227,100 @@ export const projects: Project[] = [
     accent: "from-emerald-500/25 to-teal-400/10",
   },
   {
+    slug: "support-agent-bench",
+    name: "Support agent that hands off less often",
+    tagline: "Half the needless escalations to staff",
+    category: "Open Source · Customer support",
+    status: "Open source · I created it",
+    blurb:
+      "Tested on 672 realistic customer conversations: it halved needless escalations to human staff while solving just as many customer requests.",
+    summary:
+      "An AI support agent with safety checks and rules for when to pass a customer to a person, tested against a baseline on a public customer-service benchmark. The repository includes the results that did not improve as well as the ones that did.",
+    role: "I created it: the agent, its safety checks, the test runs and the analysis.",
+    features: [
+      "Needless handoffs to staff fell from 33 to 17 in 180 conversations",
+      "Solved about as many customer requests as the original agent",
+      "Still made only 5 of the 12 handoffs the tasks required, the same as the original; the next thing to fix",
+      "Showed that replaying past conversations, a common pre-launch test, predicts real results only about two thirds of the time",
+    ],
+    stack: ["Python", "Claude", "tau2-bench"],
+    tags: ["AI agents", "Testing", "Open source"],
+    links: [{ label: "GitHub", href: "https://github.com/Kumail786/support-agent-bench" }],
+    accent: "from-teal-500/25 to-emerald-400/10",
+  },
+  {
+    slug: "llm-gateway-bench",
+    name: "Reliability and cost layer for AI products",
+    tagline: "Keeps an AI app running when a provider fails",
+    category: "Open Source · Reliability",
+    status: "Open source · I created it",
+    blurb:
+      "Served over 1 million requests in a 3-hour test with one in ten provider calls failing: 99.98% succeeded, with zero double charges.",
+    summary:
+      "A layer that sits between an app and its AI providers. When one provider fails it switches to another, it makes sure a retried request is never billed twice, and it reuses answers to repeated questions to cut spend.",
+    role: "I created it: the gateway, the failure tests and the cost analysis.",
+    features: [
+      "Over 1 million requests in 3 hours, against simulated providers with 10% of calls failing",
+      "99.98% of requests succeeded, zero double charges",
+      "On 830,000+ real user questions, the estimated saving in AI costs was about 13%",
+      "The saving comes from word-for-word repeats only",
+    ],
+    stack: ["Python", "FastAPI", "Redis", "Prometheus"],
+    tags: ["Reliability", "Cost", "Open source"],
+    links: [{ label: "GitHub", href: "https://github.com/Kumail786/llm-gateway-bench" }],
+    accent: "from-indigo-500/25 to-violet-400/10",
+  },
+  {
+    slug: "mcp-guard",
+    name: "Safety layer for AI assistants",
+    tagline: "Stops an AI taking harmful actions",
+    category: "Open Source · Safety",
+    status: "Open source · I created it",
+    blurb:
+      "Asks a person to approve risky actions and enforces business rules the AI cannot override. In testing it stopped about 80% of 13,400 harmful actions.",
+    summary:
+      "mcp-guard sits between an AI assistant and the tools it can use. Safe actions pass, risky ones wait for a person, forbidden ones are blocked, and every decision is logged.",
+    role: "I created it: the guard, the rule system, the approval flow and the tests.",
+    features: [
+      "Stopped 79.8% of 13,400 harmful test actions; 2,700 got through, and the repository lists which kinds",
+      "Handled more than 5 million actions with no noticeable slowdown",
+      "Large refunds and similar actions wait for human sign-off",
+      "Every decision is recorded for later review",
+    ],
+    stack: ["Python", "MCP"],
+    tags: ["AI safety", "MCP", "Open source"],
+    links: [{ label: "GitHub", href: "https://github.com/Kumail786/mcp-guard" }],
+    accent: "from-red-500/25 to-orange-400/10",
+  },
+  {
+    slug: "evalgate",
+    name: "Quality check for AI updates",
+    tagline: "Blocks AI updates that got worse",
+    category: "Open Source · AI quality",
+    status: "Open source · I created it",
+    blurb:
+      "Shows how many test runs a team needs to catch a drop in AI quality before release. In real runs it caught 7 of 10 quality drops with no false alarms.",
+    summary:
+      "evalgate tests an AI agent before each release and blocks the update if quality dropped. It also shows that the usual single test pass misses most drops, and how many runs are needed instead.",
+    role: "I created it: the test runner, the release gate and the study behind it.",
+    features: [
+      "Worked out across 1.4 million simulated releases how many test runs a team needs",
+      "In real runs it caught 7 of 10 quality drops with no false alarms",
+      "Its AI grader was checked against 4,600+ human judgments",
+    ],
+    stack: ["Python", "Claude", "GitHub Actions"],
+    tags: ["AI quality", "Release gate", "Open source"],
+    links: [{ label: "GitHub", href: "https://github.com/Kumail786/evalgate" }],
+    accent: "from-lime-500/25 to-green-400/10",
+  },
+  {
     slug: "pqcheckup",
     name: "pqcheckup",
-    tagline: "Post-quantum readiness scanner",
+    tagline: "Quantum-safe readiness checker",
     category: "Open Source · Security",
     status: "Open source · I created it",
     blurb:
-      "My own open source project. It checks websites, SSH and code for post-quantum readiness and runs as a CLI, GitHub Action, web app and MCP server.",
+      "Free tool that tells a company whether its website, servers and code are ready for the move to quantum-safe encryption, with step-by-step fixes.",
     summary:
       "pqcheckup checks whether websites, SSH servers and code are ready for post-quantum cryptography. It detects hybrid ML-KEM key exchange, grades A to F with platform-specific fixes, and exports CycloneDX CBOM and SARIF. It is published on PyPI under Apache-2.0.",
     role: "I created it: the scanner, the CLI, the GitHub Action, the hosted web app and the MCP server.",
@@ -262,7 +347,7 @@ export const projects: Project[] = [
     category: "Applied AI · Testing",
     status: "Live product · BetterFuture Labs",
     blurb:
-      "A BetterFuture Labs product for AI end-to-end QA. I shipped on it as part of the engineering team, with 100+ commits.",
+      "A BetterFuture Labs product for AI end-to-end QA. I delivered features for it as part of the engineering team.",
     summary:
       "Qove is an AI end-to-end QA product built at BetterFuture Labs. The product belongs to the company.",
     role: "I was one of the engineers shipping on it, with 100+ commits.",
@@ -279,7 +364,7 @@ export const projects: Project[] = [
     category: "Applied AI · Investigations",
     status: "Live product · BetterFuture Labs",
     blurb:
-      "A BetterFuture Labs product for AI investigations. I shipped on it as part of the engineering team, with 100+ commits.",
+      "A BetterFuture Labs product for AI investigations. I delivered features for it as part of the engineering team.",
     summary:
       "Casey is an AI investigations product built at BetterFuture Labs. The product belongs to the company.",
     role: "I was one of the engineers shipping on it, with 100+ commits.",
@@ -292,11 +377,11 @@ export const projects: Project[] = [
   {
     slug: "clea",
     name: "CLEA",
-    tagline: "Conversational research platform",
+    tagline: "Automated customer research interviews",
     category: "Applied AI · Research",
     status: "Private client product · H2AI",
     blurb:
-      "A research platform where Claude runs streaming interviews with voice, image and PDF input. I built it at H2AI.",
+      "Runs customer research interviews automatically, by text or voice, with images and documents. I built it at H2AI and took it to production.",
     summary:
       "CLEA runs research interviews as streaming conversations with Claude. Respondents can answer by voice, image or PDF as well as text. It is a private H2AI product, so there is no public link.",
     role: "I built it on Next.js, FastAPI, Bedrock Claude and AWS CDK, and shipped it to staging and production through GitHub Actions.",
@@ -316,11 +401,11 @@ export const projects: Project[] = [
   {
     slug: "arcade",
     name: "Arcade",
-    tagline: "Collaborative AI workspace for marketing intelligence",
+    tagline: "Shared AI workspace for marketing research",
     category: "Applied AI · Platform",
     status: "Private client product · H2AI",
     blurb:
-      "A real-time AI workspace with planner-based routing across 3+ LLM providers. I built it at H2AI.",
+      "A shared AI workspace where marketing research teams work on the same documents live. It switches AI provider if one fails and tracks spend.",
     summary:
       "Arcade is a collaborative AI workspace for marketing intelligence, with real-time collaboration and artifact editing across 5+ modules. It is a private H2AI product, so there is no public link.",
     role: "I built it on Next.js, FastAPI, MongoDB, Socket.io and Cognito, including the real-time collaboration and the multi-provider LLM routing.",
@@ -346,13 +431,9 @@ export const education = {
 };
 
 export const openSource = [
-  {
-    name: "pqcheckup",
-    detail: "Creator. Post-quantum readiness scanner (CLI, GitHub Action, web app, MCP server).",
-    href: "https://github.com/Kumail786/pqcheckup",
-  },
-  {
-    name: "Edge computer vision",
-    detail: "Client proofs of concept: pose estimation and tracking on RTSP streams, profiled to 3.1-3.6x faster; a distilled person re-ID model 4.3x faster end to end on CPU.",
-  },
+  { name: "support-agent-bench", detail: "Support agent that hands off to humans less often.", href: "https://github.com/Kumail786/support-agent-bench" },
+  { name: "llm-gateway-bench", detail: "Reliability and cost layer for AI products.", href: "https://github.com/Kumail786/llm-gateway-bench" },
+  { name: "mcp-guard", detail: "Safety layer that stops AI assistants taking harmful actions.", href: "https://github.com/Kumail786/mcp-guard" },
+  { name: "evalgate", detail: "Quality check that blocks AI updates which got worse.", href: "https://github.com/Kumail786/evalgate" },
+  { name: "pqcheckup", detail: "Quantum-safe readiness checker for websites, servers and code.", href: "https://github.com/Kumail786/pqcheckup" },
 ];

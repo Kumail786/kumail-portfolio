@@ -62,7 +62,7 @@ export default function OpengraphImage() {
             KR
           </div>
           <div style={{ display: "flex", color: "#9aa6b8", fontSize: 28 }}>
-            kumail-portfolio-three.vercel.app
+            kumail.is-a.dev
           </div>
         </div>
 
@@ -74,7 +74,7 @@ export default function OpengraphImage() {
             Senior AI Engineer
           </div>
           <div style={{ display: "flex", color: "#9aa6b8", fontSize: 30, marginTop: 16, maxWidth: 920 }}>
-            LLM agents, evaluation, full-stack. Production agents on AWS Bedrock, measured before they ship.
+            I take AI from impressive demo to dependable product, and test it before customers see it.
           </div>
         </div>
 

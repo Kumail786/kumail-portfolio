@@ -5,9 +5,9 @@ import { education, openSource } from "@/lib/data";
 import { GraduationCap, Code2 } from "lucide-react";
 
 const paragraphs = [
-  "I'm a senior AI engineer with 7 years in software. I build production LLM agents and the systems around them: multi-agent orchestration, tool calling, RAG, guardrails and replay-based evaluation on AWS Bedrock (Claude), AG2 and LangGraph.",
-  "I measure before I ship. At BetterFuture Labs, a replay of 2,745 real conversations gated the launch of a customer-support agent whose self-resolution rate rose from 76% to 96%. I'm the most senior engineer on the development team there.",
-  "I also do the full-stack work around the AI: Python (FastAPI), TypeScript and Next.js on AWS, infrastructure in CDK, and CI/CD with migration-gated deploys. Before that I built iOS and Android features for a resale app with 10K+ active customers.",
+  "I'm a senior AI engineer with 7 years of building software products. I take AI from impressive demo to dependable product: customer-support agents, AI estimating tools, and the safety, cost and reliability layers behind them.",
+  "I measure before I ship, so teams know an AI change helps before customers see it. At BetterFuture Labs I rebuilt a support agent and tested it on 2,745 real past conversations before launch. Conversations resolved without a human handoff rose from 76% to 96%.",
+  "I'm the most senior engineer on my current team and work remotely with US and European companies. I also build the product around the AI: web and mobile apps, the backend and the cloud setup on AWS.",
 ];
 
 export function About() {
@@ -16,7 +16,7 @@ export function About() {
       <div className="mx-auto max-w-5xl">
         <SectionHeading
           eyebrow="About"
-          title="Agents that ship, measured first."
+          title="From demo to dependable product."
         />
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
           <div className="space-y-5">
@@ -49,7 +49,7 @@ export function About() {
                   <div className="grid h-10 w-10 place-items-center rounded-lg bg-accent-2/10 text-accent-2">
                     <Code2 size={20} />
                   </div>
-                  <h3 className="font-semibold">Open source & research</h3>
+                  <h3 className="font-semibold">Open source</h3>
                 </div>
                 <ul className="space-y-3">
                   {openSource.map((o) => (
