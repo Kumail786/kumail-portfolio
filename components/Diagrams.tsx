@@ -28,7 +28,6 @@ const Arrow = () => (
 function Flow({ cols, note }: { cols: Node[][]; note?: ReactNode }) {
   return (
     <figure className="flex min-h-72 flex-col bg-mist p-4 sm:p-6">
-      <figcaption className="text-sm text-steel">Diagram, not a screenshot</figcaption>
       <div className="my-auto flex flex-col py-5 sm:flex-row sm:items-center sm:gap-3">
         {cols.map((c, i) => (
           <div key={i} className="contents">
@@ -41,7 +40,7 @@ function Flow({ cols, note }: { cols: Node[][]; note?: ReactNode }) {
           </div>
         ))}
       </div>
-      {note && <p className="text-[0.9375rem]">{note}</p>}
+      {note && <figcaption className="text-[0.9375rem]">{note}</figcaption>}
     </figure>
   );
 }
